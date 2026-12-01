@@ -376,6 +376,17 @@ h2 span {
   filter: drop-shadow(0 0 28px rgba(15, 61, 255, 0.28));
 }
 
+.hero-buddy {
+  position: absolute;
+  bottom: -18px;
+  left: -18px;
+  width: 132px;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(61, 136, 255, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
 /* ==========================
    SECTIONS
 ========================== */
@@ -597,6 +608,12 @@ footer {
   .hero {
     padding-left: 14px;
     padding-right: 14px;
+  }
+
+  .hero-buddy {
+    width: 88px;
+    bottom: -12px;
+    left: -8px;
   }
 
   .grid {
