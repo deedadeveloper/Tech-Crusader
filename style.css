@@ -477,6 +477,10 @@ h2 {
   color: var(--muted);
   line-height: 1.65;
   font-size: 0.94rem;
+  /* Long unbroken strings (like an email address) wrap instead of
+     overflowing the card. */
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* ==========================
