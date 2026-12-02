@@ -4,6 +4,16 @@ document.addEventListener("DOMContentLoaded", () => {
   // Electric border effect adapted directly from Derricks-Custom-Tech-Solutions.
   // The motion and crackle stay the same; only the reference green is blue.
   (() => {
+    /**
+     * @typedef {Object} LightningCard
+     * @property {HTMLElement} el
+     * @property {HTMLCanvasElement} canvas
+     * @property {CanvasRenderingContext2D} ctx
+     * @property {number} w
+     * @property {number} h
+     * @property {number} seed
+     * @property {boolean} visible
+     */
     const TARGETS = ".card, .definition-card, .hero-frame, .build-cta, .contact-form";
     const COLOR = "61,136,255"; // Tech Crusader cyan-blue (#3d88ff)
     const PAD = 12;
@@ -14,11 +24,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    /** @param {number} n @returns {number} */
     const hash = n => {
       const s = Math.sin(n * 127.1) * 43758.5453;
       return s - Math.floor(s);
     };
 
+    /** @param {number} x @returns {number} */
     const noise = x => {
       const i = Math.floor(x);
       const f = x - i;
@@ -27,6 +39,12 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     // Point and outward normal at distance s along the card's perimeter.
+    /**
+     * @param {number} w
+     * @param {number} h
+     * @param {number} s
+     * @returns {[number, number, number, number]}
+     */
     function edge(w, h, s) {
       const length = 2 * (w + h);
       s = ((s % length) + length) % length;
@@ -41,6 +59,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Draw a noisy electrical line along a section of the card perimeter.
+    /**
+     * @param {LightningCard} card
+     * @param {number} time
+     * @param {number} from
+     * @param {number} length
+     * @param {number} amplitude
+     * @param {boolean} taper
+     */
     function bolt(card, time, from, length, amplitude, taper) {
       const ctx = card.ctx;
       const points = Math.max(2, Math.ceil(length / STEP));
@@ -69,6 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.stroke();
     }
 
+    /** @param {LightningCard} card @param {number} time */
     function draw(card, time) {
       const ctx = card.ctx;
       ctx.clearRect(0, 0, card.w + PAD * 2, card.h + PAD * 2);
@@ -102,6 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
       bolt(card, time, head - chargeLength, chargeLength, AMP * 1.4, true);
     }
 
+    /** @param {LightningCard} card */
     function size(card) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       card.w = card.el.offsetWidth;
@@ -118,6 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
       card.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
+    /** @type {LightningCard[]} */
     const cards = [];
 
     document.querySelectorAll(TARGETS).forEach((el, index) => {
@@ -132,7 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
       el.appendChild(canvas);
 
       const card = {
-        el,
+        el: /** @type {HTMLElement} */ (el),
         canvas,
         ctx,
         w: 0,
@@ -162,6 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let lastFrame = 0;
 
+    /** @param {number} now */
     function frame(now) {
       window.requestAnimationFrame(frame);
 
@@ -178,7 +208,9 @@ document.addEventListener("DOMContentLoaded", () => {
     window.requestAnimationFrame(frame);
   })();
 
-  const menuToggle = document.getElementById("menu-toggle");
+  const menuToggle = /** @type {HTMLInputElement | null} */ (
+    document.getElementById("menu-toggle")
+  );
   const mobileLinks = document.querySelectorAll(".mobile-nav a");
 
   mobileLinks.forEach(link => {
@@ -191,10 +223,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const currentYear = document.querySelector("[data-current-year]");
   if (currentYear) {
-    currentYear.textContent = new Date().getFullYear();
+    currentYear.textContent = String(new Date().getFullYear());
   }
 
-  const contactForm = document.getElementById("contact-form");
+  const contactForm = /** @type {HTMLFormElement | null} */ (
+    document.getElementById("contact-form")
+  );
   if (contactForm) {
     contactForm.addEventListener("submit", event => {
       event.preventDefault();
