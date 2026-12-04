@@ -1,1 +1,30 @@
-[{"date":"December 2026","photo":"","photoAlt":"","story":"This is our story — Derrick and Angela — told the way we remember it. Photos and the stories behind them, added as we go.\n\nNo exact dates, no perfect timeline. Just us.","title":"How this memoir begins"}]
+[
+  {
+    "title": "A sunny day out",
+    "date": "",
+    "photo": "assets/memoir/riverfront-day.jpg",
+    "photoAlt": "Derrick and Angela taking a selfie outside on a sunny day",
+    "story": "Out enjoying the day together, sunshine and a cold drink in hand."
+  },
+  {
+    "title": "Home in the kitchen",
+    "date": "",
+    "photo": "assets/memoir/kitchen-hug.jpg",
+    "photoAlt": "Derrick hugging Angela from behind in the kitchen",
+    "story": "A hug in the kitchen, right at home."
+  },
+  {
+    "title": "Arms wide open",
+    "date": "",
+    "photo": "assets/memoir/kitchen-arms-out.jpg",
+    "photoAlt": "Derrick and Angela standing in the kitchen with their arms out wide",
+    "story": "Goofing around in the kitchen, arms wide open."
+  },
+  {
+    "date": "December 2026",
+    "photo": "",
+    "photoAlt": "",
+    "story": "This is our story \u2014 Derrick and Angela \u2014 told the way we remember it. Photos and the stories behind them, added as we go.\n\nNo exact dates, no perfect timeline. Just us.",
+    "title": "How this memoir begins"
+  }
+]
