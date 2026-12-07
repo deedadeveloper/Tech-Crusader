@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
      * @property {number} seed
      * @property {boolean} visible
      */
-    const TARGETS = ".card, .definition-card, .hero-frame, .build-cta, .contact-form .field, .service, .tier, .starter, .addon, .support, .final-cta";
+    const TARGETS = ".card, .definition-card, .hero-frame, .build-cta, .service, .tier, .starter, .addon, .support, .final-cta";
     const COLOR = "61,136,255"; // Tech Crusader cyan-blue (#3d88ff)
     const PAD = 12;
     const AMP = 5;
