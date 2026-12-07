@@ -4,6 +4,7 @@
 **/.DS_Store
 _headers
 _redirects
+wrangler.toml
 package.json
 package-lock.json
 .assetsignore
