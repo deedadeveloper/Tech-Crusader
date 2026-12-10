@@ -253,6 +253,8 @@
     .support h3 { font: 700 1.55rem 'Barlow Condensed'; margin: 0; }
     .support p { margin: 5px 0 0; color: var(--pz-muted); font-size: .88rem; }
     .support strong { font: 700 1.8rem 'Barlow Condensed'; color: var(--pz-cyan); white-space: nowrap; }
+    .support-tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 40px; }
+    .support-tiers .support { margin-top: 0; }
 
     .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
     .step { padding: 20px; border-top: 2px solid var(--pz-blue); background: rgba(7, 18, 32, .65); }
@@ -305,6 +307,7 @@
       .starter-side { border-left: 0; border-top: 1px solid var(--pz-line); padding: 20px 0 0; }
       .addon-grid { grid-template-columns: repeat(2, 1fr); }
       .process { grid-template-columns: repeat(2, 1fr); }
+      .support-tiers { grid-template-columns: 1fr; }
     }
     @media(max-width:560px) {
       .wrap { width: min(100% - 28px, var(--pz-max)); }
@@ -577,12 +580,21 @@
             <p>Bring over existing customer lists, spreadsheets, or records in clean shape.</p>
           </article>
         </div>
-        <div class="support" id="support">
-          <div>
-            <h3>Ongoing support &amp; upkeep</h3>
-            <p>5 hours of developer time a month, up to 5 small requests, priority response within one business day. Exact hours and response times are written into your agreement.</p>
+        <div class="support-tiers" id="support">
+          <div class="support">
+            <div>
+              <h3>Care plan</h3>
+              <p>Updates, backups, and monitoring, plus small edits — the site stays healthy without you thinking about it.</p>
+            </div>
+            <strong>$150 / month</strong>
           </div>
-          <strong>From $500 / month</strong>
+          <div class="support">
+            <div>
+              <h3>Priority support</h3>
+              <p>Up to 3 small requests a month — a fix, a small feature, a page update — with priority response within one business day.</p>
+            </div>
+            <strong>$250 / month</strong>
+          </div>
         </div>
       </section>
 
