@@ -264,10 +264,16 @@
       border-radius: 14px;
       padding: 28px;
       background: linear-gradient(110deg, rgba(7, 18, 32, .85), rgba(3, 8, 15, .9));
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 30px;
     }
+    .mission {
+      border: 1px solid var(--pz-line);
+      border-radius: 14px;
+      padding: 28px;
+      background: linear-gradient(110deg, rgba(7, 18, 32, .85), rgba(3, 8, 15, .9));
+    }
+    .mission p { color: var(--pz-muted); font-size: .95rem; max-width: 800px; }
+    .mission p:first-of-type { color: var(--pz-white); font-size: 1.05rem; }
+    .mission p:last-child { color: var(--pz-white); font-weight: 700; }
     .promise h3 { font: 700 2rem 'Barlow Condensed'; margin: 0; }
     .promise p { color: var(--pz-muted); font-size: .9rem; }
 
@@ -369,6 +375,19 @@
           <div class="trust"><b>Built for everyday use</b><span>Works smoothly on phones, laptops, and the gear your team uses.</span></div>
           <div class="trust"><b>30-day fix window</b><span>Bugs in what we build are fixed free for 30 days after handoff.</span></div>
           <div class="trust"><b>Written plan &amp; price</b><span>Know what's included, what's extra, and what it costs up front.</span></div>
+        </div>
+      </section>
+
+      <section id="mission">
+        <div class="mission">
+          <div class="eyebrow">HOW I WORK</div>
+          <p>To those of you who are curious, here's how I work.</p>
+          <p>Yes, I use AI tools — most developers do now. They're part of the craft, same as any other tool.</p>
+          <p>What you're paying for when you hire Tech Crusader isn't the typing. It's knowing what to build, testing it until it works right, and tweaking it until it fits how your business actually runs. Then being there when something needs fixing.</p>
+          <p>Nothing I make comes out of three or four prompts, and nothing I build runs on its own. There's a person behind it the whole way — testing, tweaking, making sure it does what it's supposed to do.</p>
+          <p>I sit with you, learn how you work, and build the system around that. No templates — those app and website builders hand everybody the same few layouts with different colors. What I build is built for your business. Your workflow, your customers, your way of working.</p>
+          <p>And if you need proof before you commit, I offer limited live demonstrations at your place of business. I'll show you the system working, right where you'll use it.</p>
+          <p>I'm The People's Programming Architect. I build for the people who can't do it themselves — and I make sure what I build actually works.</p>
         </div>
       </section>
 
@@ -557,14 +576,6 @@
             <h3>Data Cleanup &amp; Moves</h3>
             <p>Bring over existing customer lists, spreadsheets, or records in clean shape.</p>
           </article>
-          <article class="addon">
-            <h3>Team Walkthrough</h3>
-            <p>Show you and your crew how to use the new tool and handle everyday updates.</p>
-          </article>
-          <article class="addon">
-            <h3>Extra Features</h3>
-            <p>Booking, payments, extra forms, reports, or new connections quoted upfront by feature.</p>
-          </article>
         </div>
         <div class="support" id="support">
           <div>
@@ -599,9 +610,6 @@
           </div>
         </div>
         <div class="promise">
-          <div>
-            <p>Before work begins, you'll know what's being built, what I need from you, what it costs, and when to expect it. Anything extra gets a clear price and your approval first.</p>
-          </div>
           <div>
             <h3>What isn't tucked into the build price.</h3>
             <p>Domain renewals, hosting plans, paid subscriptions, third-party usage fees, stock media, and payment processing fees are separate unless specifically listed in your written quote.</p>
@@ -640,7 +648,7 @@
           </details>
           <details>
             <summary>What happens after launch?</summary>
-            <p>You get the finished work, launch help, and a walkthrough. You can manage it yourself or keep monthly support—and any bugs in the agreed build are covered free for 30 days.</p>
+            <p>You get the finished work and launch help. You can manage it yourself or keep monthly support.</p>
           </details>
         </div>
       </section>
