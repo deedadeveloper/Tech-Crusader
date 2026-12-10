@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://derricksmith.dev/</loc>
+    <loc>https://www.derricksmith.dev/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://derricksmith.dev/what-we-build</loc>
+    <loc>https://www.derricksmith.dev/what-we-build</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://derricksmith.dev/services</loc>
+    <loc>https://www.derricksmith.dev/services</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://derricksmith.dev/pricing</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://www.derricksmith.dev/pricing</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://derricksmith.dev/contact</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://www.derricksmith.dev/contact</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://derricksmith.dev/projects</loc>
+    <loc>https://www.derricksmith.dev/projects</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
