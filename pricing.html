@@ -10,3 +10,639 @@
   <title>Project Pricing | Tech Crusader</title>
   <link rel="icon" href="assets/logo/hero-mascot.png" type="image/png">
   <link rel="canonical" href="https://www.derricksmith.dev/pricing">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --pz-bg: #02060d;
+      --pz-panel: rgba(6, 12, 22, 0.92);
+      --pz-panel2: rgba(7, 18, 32, 0.88);
+      --pz-line: rgba(61, 136, 255, 0.16);
+      --pz-blue: #3d88ff;
+      --pz-cyan: #8cc8ff;
+      --pz-white: #edf6ff;
+      --pz-muted: #90a4bd;
+      --pz-green: #39ff14;
+      --pz-max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 75% 15%, rgba(15, 61, 255, 0.18), transparent 32rem), radial-gradient(circle at 15% 70%, rgba(61, 136, 255, 0.08), transparent 28rem), var(--pz-bg);
+      color: var(--pz-white);
+    }
+
+    .wrap {
+      width: min(var(--pz-max), calc(100% - 40px));
+      margin: auto;
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.65;
+    }
+    .wrap a { color: inherit; text-decoration: none; }
+    footer { flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: .9rem;
+      transition: .2s;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .btn.primary {
+      background: #0f3dff;
+      color: #edf6ff;
+      box-shadow: 0 0 24px rgba(15, 61, 255, 0.35);
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+    .hero {
+      padding: 84px 0 42px;
+      position: relative;
+      min-height: auto;
+      width: auto;
+      max-width: none;
+      margin: 0;
+      display: block;
+      grid-template-columns: none;
+      align-items: normal;
+      gap: 0;
+    }
+    .eyebrow {
+      color: var(--pz-cyan);
+      font-size: .72rem;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .hero h1 {
+      font: 800 clamp(3rem, 7vw, 5.6rem)/.98 'Barlow Condensed', sans-serif;
+      letter-spacing: -.02em;
+      max-width: 850px;
+      margin: 18px 0;
+      display: block;
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+      animation: none;
+    }
+    .hero h1 span { color: var(--pz-cyan); }
+    .lead { max-width: 760px; color: #90a4bd; font-size: 1.08rem; }
+    .hero-bottom { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
+    .micro { color: var(--pz-muted); font-size: .82rem; }
+
+    .trust-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 36px 0 0; }
+    .trust {
+      padding: 17px;
+      border: 1px solid var(--pz-line);
+      background: rgba(6, 12, 22, 0.92);
+      border-radius: 11px;
+    }
+    .trust b { display: block; font-size: .9rem; margin-bottom: 4px; }
+    .trust span { color: var(--pz-muted); font-size: .79rem; }
+
+    section { padding: 54px 0; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 25px;
+      margin-bottom: 25px;
+    }
+    .section-head h2, .section-title {
+      font: 700 clamp(2rem, 4vw, 3rem)/1 'Barlow Condensed', sans-serif;
+      margin: 8px 0;
+    }
+    .section-head p { max-width: 540px; color: var(--pz-muted); margin: 0; }
+
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .service {
+      background: linear-gradient(145deg, rgba(7, 18, 32, 0.96), rgba(3, 8, 15, 0.97));
+      border: 1px solid var(--pz-line);
+      border-radius: 14px;
+      padding: 23px;
+      min-height: 260px;
+      position: relative;
+      overflow: hidden;
+    }
+    .service:after {
+      content: '';
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border: 1px solid rgba(61, 136, 255, .1);
+      border-radius: 50%;
+      right: -65px;
+      top: -65px;
+      box-shadow: 0 0 0 18px rgba(61, 136, 255, .025), 0 0 0 36px rgba(61, 136, 255, .02);
+    }
+    .service .num { font: 700 .8rem 'Barlow Condensed'; color: var(--pz-cyan); letter-spacing: .12em; }
+    .service h3 { font: 700 1.55rem 'Barlow Condensed'; margin: 9px 0 4px; }
+    .service .from { color: var(--pz-cyan); font-size: .86rem; font-weight: 700; }
+    .service p { color: var(--pz-muted); font-size: .88rem; margin: 12px 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+    .chips span {
+      font-size: .72rem;
+      color: #edf6ff;
+      border: 1px solid rgba(61, 136, 255, .16);
+      border-radius: 99px;
+      padding: 4px 9px;
+      background: rgba(255, 255, 255, .025);
+    }
+
+    .starter {
+      border: 1px solid rgba(61, 136, 255, .42);
+      background: linear-gradient(120deg, rgba(7, 18, 32, .8), rgba(3, 8, 15, .95));
+      border-radius: 16px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: 0 20px 70px rgba(0, 0, 0, .18);
+    }
+    .starter h2 { font: 700 clamp(2rem, 4vw, 3rem)/1 'Barlow Condensed'; margin: 8px 0; }
+    .price { font: 800 2.7rem 'Barlow Condensed'; color: var(--pz-cyan); margin: 8px 0; }
+    .starter p { color: #90a4bd; }
+    .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 15px; padding: 0; list-style: none; }
+    .checklist li { font-size: .87rem; color: #edf6ff; }
+    .checklist li:before { content: '✓'; color: var(--pz-green); margin-right: 8px; font-weight: 800; }
+    .starter-side { border-left: 1px solid var(--pz-line); padding-left: 30px; }
+    .starter-side small { color: var(--pz-muted); }
+    .starter-side .btn { margin-top: 12px; }
+
+    .tier-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .tier {
+      border: 1px solid var(--pz-line);
+      border-radius: 14px;
+      background: var(--pz-panel);
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+    }
+    .tier.featured {
+      border-color: rgba(61, 136, 255, .65);
+      background: linear-gradient(160deg, rgba(15, 61, 255, .16), rgba(3, 8, 15, .97));
+      box-shadow: 0 14px 50px rgba(15, 61, 255, .12);
+    }
+    .tier-label { font-size: .7rem; letter-spacing: .15em; color: var(--pz-cyan); font-weight: 700; }
+    .tier h3 { font: 700 1.8rem 'Barlow Condensed'; margin: 10px 0 0; }
+    .tier .price { font-size: 2.5rem; }
+    .timeline { font-size: .75rem; color: var(--pz-muted); text-transform: uppercase; letter-spacing: .1em; }
+    .tier p { color: var(--pz-muted); font-size: .9rem; }
+    .tier ul { padding-left: 19px; color: #edf6ff; font-size: .86rem; flex: 1; }
+    .tier li { margin: 7px 0; }
+    .fine {
+      font-size: .78rem !important;
+      color: #90a4bd !important;
+      border-top: 1px solid var(--pz-line);
+      padding-top: 14px;
+      margin-top: 16px;
+    }
+
+    .addon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .addon {
+      padding: 20px;
+      border: 1px solid var(--pz-line);
+      border-radius: 12px;
+      background: rgba(7, 18, 32, .7);
+    }
+    .addon h3 { font: 700 1.3rem 'Barlow Condensed'; margin: 0 0 5px; }
+    .addon p { font-size: .84rem; color: var(--pz-muted); margin: 0; }
+
+    .support {
+      margin-top: 18px;
+      padding: 25px;
+      border: 1px solid var(--pz-line);
+      border-radius: 13px;
+      background: var(--pz-panel2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+    .support h3 { font: 700 1.55rem 'Barlow Condensed'; margin: 0; }
+    .support p { margin: 5px 0 0; color: var(--pz-muted); font-size: .88rem; }
+    .support strong { font: 700 1.8rem 'Barlow Condensed'; color: var(--pz-cyan); white-space: nowrap; }
+
+    .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .step { padding: 20px; border-top: 2px solid var(--pz-blue); background: rgba(7, 18, 32, .65); }
+    .step b { font: 700 1.35rem 'Barlow Condensed'; display: block; margin-bottom: 6px; }
+    .step p { color: var(--pz-muted); font-size: .84rem; margin: 0; }
+
+    .promise {
+      border: 1px solid var(--pz-line);
+      border-radius: 14px;
+      padding: 28px;
+      background: linear-gradient(110deg, rgba(7, 18, 32, .85), rgba(3, 8, 15, .9));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    .promise h3 { font: 700 2rem 'Barlow Condensed'; margin: 0; }
+    .promise p { color: var(--pz-muted); font-size: .9rem; }
+
+    .faq { max-width: 850px; }
+    .faq details { border-bottom: 1px solid var(--pz-line); padding: 16px 0; }
+    .faq summary { cursor: pointer; font-weight: 700; list-style: none; }
+    .faq summary:after { content: '+'; float: right; color: var(--pz-cyan); }
+    .faq details[open] summary:after { content: '−'; }
+    .faq details p { color: var(--pz-muted); font-size: .9rem; max-width: 760px; }
+
+    .final-cta {
+      text-align: center;
+      padding: 65px 25px;
+      border: 1px solid rgba(61, 136, 255, .3);
+      border-radius: 16px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(15, 61, 255, .18), transparent 65%), var(--pz-panel);
+    }
+    .final-cta h2 { font: 800 clamp(2.2rem, 5vw, 3.8rem)/1 'Barlow Condensed'; margin: 10px 0; }
+    .final-cta p { color: var(--pz-muted); max-width: 600px; margin: 0 auto 22px; }
+    .note { color: #90a4bd; font-size: .75rem; margin-top: 12px; }
+
+    @media(max-width:950px) {
+      .tier-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media(max-width:850px) {
+      .trust-row { grid-template-columns: repeat(2, 1fr); }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .starter { grid-template-columns: 1fr; }
+      .starter-side { border-left: 0; border-top: 1px solid var(--pz-line); padding: 20px 0 0; }
+      .addon-grid { grid-template-columns: repeat(2, 1fr); }
+      .process { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media(max-width:560px) {
+      .wrap { width: min(100% - 28px, var(--pz-max)); }
+      .hero { padding: 60px 0 25px; }
+      .hero h1 { font-size: 3.45rem; }
+      .lead { font-size: .97rem; }
+      .trust-row, .service-grid, .addon-grid, .process, .promise, .tier-grid { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 10px; }
+      .service { min-height: 0; }
+      .starter { padding: 22px; }
+      .checklist { grid-template-columns: 1fr; }
+      .support { display: block; }
+      .support strong { display: block; margin-top: 12px; }
+      .final-cta { padding: 45px 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img src="assets/logo/hero-mascot.png" alt="Tech Crusader mascot" class="brand-logo" width="44" height="44">
+      <div class="brand-text">
+        <span class="brand-title">TECH CRUSADER</span>
+        <span class="brand-tagline">FROM VISION TO PLAIN SIGHT</span>
+      </div>
+    </a>
+    <nav class="nav-desktop" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="what-we-build.html">What We Build</a>
+      <a href="services.html">Services</a>
+      <a href="pricing.html" aria-current="page">Pricing</a>
+      <a href="contact.html">Contact</a>
+      <a href="projects.html">Projects</a>
+    </nav>
+    <div class="menu-wrapper">
+      <input type="checkbox" id="menu-toggle" aria-label="Toggle navigation menu">
+      <label for="menu-toggle" class="hamburger-btn" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+      <nav class="mobile-nav" aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="what-we-build.html">What We Build</a>
+        <a href="services.html">Services</a>
+        <a href="pricing.html" aria-current="page">Pricing</a>
+        <a href="contact.html">Contact</a>
+        <a href="projects.html">Projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+
+      <section class="hero">
+        <div class="eyebrow">STRAIGHTFORWARD PROJECT PRICING · HOPKINSVILLE, KY</div>
+        <h1>Good ideas deserve<br><span>a real-world build.</span></h1>
+        <p class="lead">From a first website to a custom business tool, Tech Crusader helps local businesses put practical technology to work. No agency runaround, no mystery quotes, and no tech jargon—just a clear plan, a written price, and a build that fits how you work.</p>
+        <div class="hero-bottom">
+          <a class="btn primary" href="#starter">See the $250 starter package</a>
+          <span class="micro">Local shop accountability · Straight answers · Price agreed before work starts</span>
+        </div>
+        <div class="trust-row">
+          <div class="trust"><b>Talk straight to the builder</b><span>Deal directly with the person planning and building your project.</span></div>
+          <div class="trust"><b>Built for everyday use</b><span>Works smoothly on phones, laptops, and the gear your team uses.</span></div>
+          <div class="trust"><b>30-day fix window</b><span>Bugs in what we build are fixed free for 30 days after handoff.</span></div>
+          <div class="trust"><b>Written plan &amp; price</b><span>Know what's included, what's extra, and what it costs up front.</span></div>
+        </div>
+      </section>
+
+      <section id="services">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">WHAT WE BUILD</div>
+            <h2>Tools that earn their keep.</h2>
+          </div>
+          <p>You don't need a massive software overhaul to fix a real headache. Start with the piece that helps most, then grow from there.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service">
+            <div class="num">01 / GET FOUND</div>
+            <h3>Websites &amp; Digital Presence</h3>
+            <div class="from">Projects from $250</div>
+            <p>Give customers a clear place to find you, see what you do, and reach out easily.</p>
+            <div class="chips">
+              <span>Starter landing pages</span><span>Business websites</span><span>Site refreshes</span><span>Mobile-friendly layouts</span><span>Basic search setup</span><span>Contact &amp; call paths</span>
+            </div>
+          </article>
+          <article class="service">
+            <div class="num">02 / RUN THE BUSINESS</div>
+            <h3>Business Applications</h3>
+            <div class="from">Projects from $1,500</div>
+            <p>Replace messy spreadsheets and scattered notes with focused tools built around your daily work.</p>
+            <div class="chips">
+              <span>Inventory tracking</span><span>Customer records</span><span>Quotes &amp; estimates</span><span>Job tracking</span><span>Team dashboards</span><span>Client portals</span>
+            </div>
+          </article>
+          <article class="service">
+            <div class="num">03 / SAVE THE STEPS</div>
+            <h3>Automation &amp; Integrations</h3>
+            <div class="from">Projects from $750</div>
+            <p>Cut busywork and get the apps and tools you already use talking to each other.</p>
+            <div class="chips">
+              <span>Task automation</span><span>App connections</span><span>Form-to-inbox flows</span><span>Data syncing</span><span>Scheduled summaries</span><span>Workflow shortcuts</span>
+            </div>
+          </article>
+          <article class="service">
+            <div class="num">04 / MAKE DATA USEFUL</div>
+            <h3>Data &amp; Information Systems</h3>
+            <div class="from">Projects from $750</div>
+            <p>Keep your business info clean, searchable, and easy to pull up when you need an answer.</p>
+            <div class="chips">
+              <span>Database setup</span><span>File &amp; data cleanup</span><span>Data moves</span><span>Summary reports</span><span>Record tracking</span><span>Organized lists</span>
+            </div>
+          </article>
+          <article class="service">
+            <div class="num">05 / FIX WHAT'S IN THE WAY</div>
+            <h3>Technical Solutions</h3>
+            <div class="from">Projects from $250</div>
+            <p>Untangle stubborn software glitches or tune up a tool that isn't pulling its weight.</p>
+            <div class="chips">
+              <span>Website fixes</span><span>Helpful scripts</span><span>Troubleshooting</span><span>Setup &amp; tuning</span><span>File converters</span><span>Practical planning</span>
+            </div>
+          </article>
+        </div>
+        <p class="note">Starting prices apply to straightforward, well-defined work. Features, extra pages, outside tools, and custom workflows affect the final quote.</p>
+      </section>
+
+      <section id="starter">
+        <div class="starter">
+          <div>
+            <div class="eyebrow">THE SIMPLE WAY TO GET ONLINE</div>
+            <h2>Digital Presence Starter</h2>
+            <div class="price">$250 <span style="font:500 .9rem 'DM Sans';color:#90a4bd">one-time project price</span></div>
+            <p>A clean, credible one-page site for a local business that needs a solid online home without a big-agency bill.</p>
+            <ul class="checklist">
+              <li>One custom landing page</li>
+              <li>Business overview &amp; services</li>
+              <li>Contact info &amp; tap-to-call</li>
+              <li>Social links</li>
+              <li>Phone &amp; desktop friendly</li>
+              <li>Basic search listing info</li>
+              <li>One round of tweaks</li>
+              <li>Ready-to-launch handoff</li>
+            </ul>
+          </div>
+          <aside class="starter-side">
+            <div class="eyebrow">GOOD FIT FOR</div>
+            <p>Local trades, repair shops, contractors, storefronts, food spots, solo pros, and community groups that need a clean starting point online.</p>
+            <small>Typical turnaround: 3–5 business days once your info and photos are in.</small>
+            <p class="note">Domain names, hosting, full copywriting, booking forms, online payments, extra pages, and ongoing upkeep are quoted separately.</p>
+            <a class="btn primary" href="contact.html">Start with the basics ↗</a>
+          </aside>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">PROJECT PRICING</div>
+            <h2>Four ways to get moving.</h2>
+          </div>
+          <p>Pick the size that matches the problem. We put the exact deliverables and timeline in writing before work starts.</p>
+        </div>
+        <div class="tier-grid">
+          <article class="tier">
+            <div class="tier-label">01 · TARGETED WORK</div>
+            <h3>Fix &amp; Tune</h3>
+            <div class="price">From $250</div>
+            <div class="timeline">Typically 1–3 business days</div>
+            <p>For a focused repair, cleanup, or quick improvement with a clear finish line — diagnose and fix up to 3 issues, plus a speed pass and a form check.</p>
+            <ul>
+              <li>Fix a broken form, page, or script</li>
+              <li>Update an existing site or small tool</li>
+              <li>Build a quick script or file cleanup tool</li>
+              <li>Clean, format, or move business records</li>
+              <li>Hands-on setup &amp; troubleshooting</li>
+            </ul>
+            <p class="fine">If digging in uncovers a bigger problem, we pause and get your go-ahead on a new quote first.</p>
+          </article>
+          <article class="tier">
+            <div class="tier-label">02 · SMALL &amp; SIMPLE</div>
+            <h3>Starter Plus</h3>
+            <div class="price">From $1,000</div>
+            <div class="timeline">Typically 10–14 business days</div>
+            <p>For a proper multi-page business website — built to fit your business, not pulled from a template.</p>
+            <ul>
+              <li>3–5 page business website</li>
+              <li>Built around your services and content</li>
+              <li>Contact form &amp; tap-to-call</li>
+              <li>Phone &amp; desktop friendly</li>
+              <li>One round of revisions</li>
+            </ul>
+            <p class="fine">For a site that shows information. If customers need to log in, or you need to track things like orders or appointments, see Build.</p>
+          </article>
+          <article class="tier featured">
+            <div class="tier-label">03 · COMPLETE PROJECT</div>
+            <h3>Build</h3>
+            <div class="price">From $1,500</div>
+            <div class="timeline">Typically 2–4 weeks</div>
+            <p>For when the website needs to do work, not just show information — logins, tracking, automation, and dashboards.</p>
+            <ul>
+              <li>Multi-page business websites</li>
+              <li>Small web tools for quotes, jobs, or requests</li>
+              <li>Forms and approved app connections</li>
+              <li>Automation for repeatable daily tasks</li>
+              <li>Clear dashboards &amp; reporting views</li>
+              <li>Testing, launch help, and walkthrough</li>
+            </ul>
+            <p class="fine">Final pricing depends on features, outside connections, content, and workflow complexity.</p>
+          </article>
+          <article class="tier">
+            <div class="tier-label">04 · MULTI-PART SOFTWARE</div>
+            <h3>Custom Systems</h3>
+            <div class="price">From $4,500</div>
+            <div class="timeline">Typically 4–8+ weeks</div>
+            <p>For businesses ready to replace clunky workarounds with connected tools built for them. Scoped for one focused workflow, one or two roles, and one main integration. Anything bigger gets quoted as its own phase.</p>
+            <ul>
+              <li>Custom web apps &amp; customer portals</li>
+              <li>Back-office tools &amp; shared databases</li>
+              <li>Multi-step workflows across your team</li>
+              <li>Role-based views &amp; live summaries</li>
+              <li>Stage check-ins, rollout, and plain guides</li>
+            </ul>
+            <p class="fine">Broken into clear milestones with deliverables, checkpoints, and payment stages agreed up front.</p>
+          </article>
+        </div>
+        <p class="note">The $250 Digital Presence Starter is a focused one-page build—not a discounted multi-page site or custom software package.</p>
+      </section>
+
+      <section id="extras">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">OPTIONAL HELP</div>
+            <h2>Extras when you need them.</h2>
+          </div>
+          <p>Only pay for what helps your business. Any outside bills or recurring fees are spelled out before you commit.</p>
+        </div>
+        <div class="addon-grid">
+          <article class="addon">
+            <h3>Planning &amp; Game Plan</h3>
+            <p>Sort out what's actually needed and map a practical build before putting money into development.</p>
+          </article>
+          <article class="addon">
+            <h3>Extra Pages &amp; Copy</h3>
+            <p>Add service pages, service areas, FAQs, or written text beyond the starter setup.</p>
+          </article>
+          <article class="addon">
+            <h3>Hosting &amp; Launch Setup</h3>
+            <p>Hook up a domain, configure hosting, and get everything live cleanly.</p>
+          </article>
+          <article class="addon">
+            <h3>Data Cleanup &amp; Moves</h3>
+            <p>Bring over existing customer lists, spreadsheets, or records in clean shape.</p>
+          </article>
+          <article class="addon">
+            <h3>Team Walkthrough</h3>
+            <p>Show you and your crew how to use the new tool and handle everyday updates.</p>
+          </article>
+          <article class="addon">
+            <h3>Extra Features</h3>
+            <p>Booking, payments, extra forms, reports, or new connections quoted upfront by feature.</p>
+          </article>
+        </div>
+        <div class="support" id="support">
+          <div>
+            <h3>Ongoing support &amp; upkeep</h3>
+            <p>5 hours of developer time a month, up to 5 small requests, priority response within one business day. Exact hours and response times are written into your agreement.</p>
+          </div>
+          <strong>From $500 / month</strong>
+        </div>
+      </section>
+
+      <section id="process">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">NO RUNAROUND</div>
+            <h2>How a project moves.</h2>
+          </div>
+          <p>Plain talk at every step so you always know where things stand and what you're paying for.</p>
+        </div>
+        <div class="process">
+          <div class="step"><b>01 / Talk it through</b><p>Tell me what's slowing you down or what you want to build. No tech talk required.</p></div>
+          <div class="step"><b>02 / Lock in the plan</b><p>We agree on what gets built, what's not included, what you supply, and the price.</p></div>
+          <div class="step"><b>03 / Build &amp; check in</b><p>I build against the plan and share progress checkpoints on larger projects.</p></div>
+          <div class="step"><b>04 / Test &amp; hand off</b><p>We test it, get it launched, and walk through how to run it day to day.</p></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">A STRAIGHT DEAL</div>
+            <h2>Clear plan. Clear price. No surprise add-ons.</h2>
+          </div>
+        </div>
+        <div class="promise">
+          <div>
+            <p>Before work begins, you'll know what's being built, what I need from you, what it costs, and when to expect it. Anything extra gets a clear price and your approval first.</p>
+          </div>
+          <div>
+            <h3>What isn't tucked into the build price.</h3>
+            <p>Domain renewals, hosting plans, paid subscriptions, third-party usage fees, stock media, and payment processing fees are separate unless specifically listed in your written quote.</p>
+            <p>Every build includes a 30-day window to fix bugs in what was delivered. It doesn't cover brand-new features, changed plans, third-party outages, or edits made later outside the project.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">COMMON QUESTIONS</div>
+            <h2>Before we get started.</h2>
+          </div>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Why list starting prices instead of one flat price?</summary>
+            <p>Two projects that sound similar at first can take very different amounts of work once you look closely. Starting prices cover straightforward builds—after a quick chat, you get a firm written price before work starts.</p>
+          </details>
+          <details>
+            <summary>Is the $250 Digital Presence Starter a full multi-page website?</summary>
+            <p>No. It's one clean landing page with a set layout and one round of tweaks. Extra pages, booking, online payments, custom databases, and advanced forms are separate.</p>
+          </details>
+          <details>
+            <summary>Do I have to pay a monthly fee after my project is done?</summary>
+            <p>No. Once a project is delivered and paid for, there is no required monthly fee to Tech Crusader unless you choose ongoing support. Hosting, domains, or outside tools may still have their own bills.</p>
+          </details>
+          <details>
+            <summary>How do payments work?</summary>
+            <p>Standard projects are 50% up front to put your project on the calendar and 50% at handoff. Larger projects use clear milestones, and monthly support is billed at the start of each month.</p>
+          </details>
+          <details>
+            <summary>What if I want to add something halfway through?</summary>
+            <p>Just ask. Small tweaks that fit the original plan are usually easy to fold in; bigger additions get a clear price and timeline update for your approval before anything changes.</p>
+          </details>
+          <details>
+            <summary>What happens after launch?</summary>
+            <p>You get the finished work, launch help, and a walkthrough. You can manage it yourself or keep monthly support—and any bugs in the agreed build are covered free for 30 days.</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="final-cta">
+          <div class="eyebrow">START WITH THE PROBLEM</div>
+          <h2>Let's find the right-sized fix.</h2>
+          <p>Tell me what your business needs. I'll help you start at the right size instead of pushing a bigger build than you need.</p>
+          <a class="btn primary" href="contact.html">Discuss Your Project ↗</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <span>© <span data-current-year>2026</span> TECH CRUSADER</span>
+    <span>FROM VISION TO PLAIN SIGHT</span>
+    <span>Hopkinsville, Kentucky &amp; surrounding communities</span>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
